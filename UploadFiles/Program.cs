@@ -2,6 +2,8 @@
 using Microsoft.EntityFrameworkCore;
 using Scalar.AspNetCore;
 using UploadFiles.Models;
+using UploadFiles.Services;
+using UploadFiles.Services.Interfaces;
 
 namespace UploadFiles
 {
@@ -17,6 +19,7 @@ namespace UploadFiles
             });
 
             builder.Services.AddScoped<MemoryStream>();
+            builder.Services.AddScoped<IUploadFile, UploadFile>();
 
             // Add services to the container.
 
