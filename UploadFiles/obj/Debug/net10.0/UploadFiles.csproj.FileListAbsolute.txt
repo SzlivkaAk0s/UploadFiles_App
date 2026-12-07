@@ -138,3 +138,4 @@ C:\Users\SzlivkaAZ\Desktop\Backend\API_Stuff\UploadFilesApp\UploadFiles\UploadFi
 C:\Users\SzlivkaAZ\Desktop\Backend\API_Stuff\UploadFilesApp\UploadFiles\UploadFiles\obj\Debug\net10.0\UploadFiles.pdb
 C:\Users\SzlivkaAZ\Desktop\Backend\API_Stuff\UploadFilesApp\UploadFiles\UploadFiles\obj\Debug\net10.0\UploadFiles.genruntimeconfig.cache
 C:\Users\SzlivkaAZ\Desktop\Backend\API_Stuff\UploadFilesApp\UploadFiles\UploadFiles\obj\Debug\net10.0\ref\UploadFiles.dll
+C:\Users\SzlivkaAZ\Desktop\Backend\API_Stuff\UploadFilesApp\UploadFiles\UploadFiles\obj\Debug\net10.0\UploadFiles.sourcelink.json
