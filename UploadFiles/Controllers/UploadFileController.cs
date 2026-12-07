@@ -16,6 +16,8 @@ namespace UploadFiles.Controllers
         }
 
         [HttpPost("upload")]
+        [RequestSizeLimit(1_100_000_000)]
+        [RequestFormLimits(MultipartBodyLengthLimit = 1_100_000_000)]
         public async Task<IActionResult> Upload(IFormFile formFile)
         {
             var up = await _uploadFile.UploadAsync(formFile);
@@ -31,14 +33,14 @@ namespace UploadFiles.Controllers
         [HttpGet("download")]
         public async Task<IActionResult> Download(Guid id)
         {
-            var down = await _uploadFile.DownloadAsync(id);
+            var down = await _uploadFile.DownloadAsync(id) as Models.File;
 
             if (down is null)
             {
                 return StatusCode(400, down);
             }
 
-            return StatusCode(200, down);
+            return File(down.FileData!, down.ContenType!, down.FileName);
         }
     }
 }
