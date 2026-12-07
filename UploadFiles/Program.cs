@@ -1,5 +1,7 @@
 
+using Microsoft.EntityFrameworkCore;
 using Scalar.AspNetCore;
+using UploadFiles.Models;
 
 namespace UploadFiles
 {
@@ -8,6 +10,11 @@ namespace UploadFiles
         public static void Main(string[] args)
         {
             var builder = WebApplication.CreateBuilder(args);
+
+            builder.Services.AddDbContext<FileStoreContext>(options => 
+            {
+                options.UseMySQL(builder.Configuration.GetConnectionString("MySql")!);
+            });
 
             // Add services to the container.
 
