@@ -14,9 +14,21 @@ namespace UploadFiles.Services
             _streamContext = streamContext;
         }
 
-        public Task<object> DownloadAsync(Guid id)
+        public async Task<object> DownloadAsync(Guid id)
         {
-            throw new NotImplementedException();
+            try
+            {
+                var file = await _fileStoreContext.Files.FindAsync(id);
+                if (file is null)
+                {
+                    return new { Message = "Sikertelen lekérés." };
+                }
+                return file;
+            }
+            catch (Exception e)
+            {
+                return new { Message = e.Message };
+            }
         }
 
         public async Task<object> UploadAsync(IFormFile formFile)
@@ -29,9 +41,11 @@ namespace UploadFiles.Services
 
                     var file = new UploadFiles.Models.File
                     {
+                        Id = Guid.NewGuid(),
                         FileData = _streamContext.ToArray(),
                         FileName = formFile.FileName,
-                        ContenType = formFile.ContentType
+                        ContenType = formFile.ContentType,
+                        RegTime = DateTime.Now
                     };
 
                     await _fileStoreContext.AddAsync(file);

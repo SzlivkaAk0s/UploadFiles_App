@@ -27,5 +27,18 @@ namespace UploadFiles.Controllers
 
             return StatusCode(201, up);
         }
+
+        [HttpGet("download")]
+        public async Task<IActionResult> Download(Guid id)
+        {
+            var down = await _uploadFile.DownloadAsync(id);
+
+            if (down is null)
+            {
+                return StatusCode(400, down);
+            }
+
+            return StatusCode(200, down);
+        }
     }
 }
